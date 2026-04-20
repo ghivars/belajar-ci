@@ -47,80 +47,23 @@ if(uri_string()!=""){
 <body>
 
     <?= $this->include('components/header') ?>
-
-        </li><!-- End Messages Nav -->
-
-        <li class="nav-item dropdown pe-3">
-
-          <a class="nav-link nav-profile d-flex align-items-center pe-0" href="#" data-bs-toggle="dropdown">
-            <img src="<?= base_url()?>NiceAdmin/assets/img/profile-img.jpg" alt="Profile" class="rounded-circle">
-            <span class="d-none d-md-block dropdown-toggle ps-2">K. Anderson</span>
-          </a><!-- End Profile Iamge Icon -->
-
-          <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow profile">
-            <li class="dropdown-header">
-              <h6>Kevin Anderson</h6>
-              <span>Web Designer</span>
-            </li>
-            <li>
-              <hr class="dropdown-divider">
-            </li>
-
-            <li>
-              <a class="dropdown-item d-flex align-items-center" href="users-profile.html">
-                <i class="bi bi-person"></i>
-                <span>My Profile</span>
-              </a>
-            </li>
-            <li>
-              <hr class="dropdown-divider">
-            </li>
-
-            <li>
-              <a class="dropdown-item d-flex align-items-center" href="users-profile.html">
-                <i class="bi bi-gear"></i>
-                <span>Account Settings</span>
-              </a>
-            </li>
-            <li>
-              <hr class="dropdown-divider">
-            </li>
-
-            <li>
-              <a class="dropdown-item d-flex align-items-center" href="pages-faq.html">
-                <i class="bi bi-question-circle"></i>
-                <span>Need Help?</span>
-              </a>
-            </li>
-            <li>
-              <hr class="dropdown-divider">
-            </li>
-
-            <li>
-              <a class="dropdown-item d-flex align-items-center" href="#">
-                <i class="bi bi-box-arrow-right"></i>
-                <span>Sign Out</span>
-              </a>
-            </li>
-
-          </ul><!-- End Profile Dropdown Items -->
-        </li><!-- End Profile Nav -->
-
-      </ul>
-    </nav><!-- End Icons Navigation -->
-
-  </header><!-- End Header -->
-
+    
   <?= $this->include('components/sidebar') ?>
+  
   <main id="main" class="main">
 
     <div class="pagetitle">
       <h1>Data Tables</h1>
       <nav>
         <ol class="breadcrumb">
-          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
-          <li class="breadcrumb-item">Tables</li>
-          <li class="breadcrumb-item active">Data</li>
+          <li class="breadcrumb-item">Home</li>
+          <?php
+          if($hlm!="Home"){
+              ?>
+               <li class="breadcrumb-item"><?php echo $hlm?></li> 
+               <?php 
+          }
+          ?>
         </ol>
       </nav>
     </div><!-- End Page Title -->
@@ -130,15 +73,8 @@ if(uri_string()!=""){
         <div class="col-lg-12">
 
           <div class="card">
-              <ol class="breadcrumb">
-                <li class="breadcrumb-item">Home</li>
-                <?php
-                if($hlm!="Home"){
-                    ?>
-	  <li class="breadcrumb-item"><?php echo $hlm?></li> 
-	    <?php
-                }  ?> 
-              </ol>
+              <div class="card-body">
+              <h5 class="card-title"><?php echo $hlm?></h5>
               <?= $this->renderSection('content') ?>
             </div>
           </div>
